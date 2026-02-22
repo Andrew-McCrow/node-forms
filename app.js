@@ -4,13 +4,13 @@ const path = require("path");
 // dummy data
 const messages = [
   {
-    text: "Hi there!",
-    user: "Amando",
+    message: "Hi there!",
+    username: "Amando",
     added: new Date(),
   },
   {
-    text: "Hello World!",
-    user: "Charles",
+    message: "Hello World!",
+    username: "Charles",
     added: new Date(),
   },
 ];
@@ -45,8 +45,12 @@ app.get("/new", (req, res) => {
 });
 
 app.post("/new", (req, res) => {
-  const { text: messageText, username: messageUser } = req.body;
-  messages.push({ text: messageText, user: messageUser, added: new Date() });
+  const { message: messageText, username: messageUser } = req.body;
+  messages.push({
+    message: messageText,
+    username: messageUser,
+    added: new Date(),
+  });
   res.redirect("/");
 });
 

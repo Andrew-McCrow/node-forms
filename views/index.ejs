@@ -8,9 +8,10 @@
       <h2>All Messages</h2>
       <% messages.forEach(message => { %>
         <div class="message">
-          <h3><%= message.user %></h3>
-          <p><%= message.text %></p>
-          <small><%= message.added.toDateString() %></small>
+          <h3><%= message.username %></h3>
+          <small>Date: <%= message.added.toDateString() %></small>
+          <p>Message: <%= message.message %></p>
+
         </div>
       <% }) %>
     </div>
