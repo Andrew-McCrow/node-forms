@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const { body, validationResult } = require("express-validator");
 
 // dummy data
 const messages = [
@@ -44,15 +45,28 @@ app.get("/new", (req, res) => {
   res.render("form", { title: "Create a new message" });
 });
 
-app.post("/new", (req, res) => {
-  const { message: messageText, username: messageUser } = req.body;
-  messages.push({
-    message: messageText,
-    username: messageUser,
-    added: new Date(),
-  });
-  res.redirect("/");
-});
+app.post(
+  "/new",
+  body("username").notEmpty().withMessage("Name is required"),
+  body("message").notEmpty().withMessage("Message is required"),
+  (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      console.log(errors.array()); // add this temporarily to see the errors in the console
+      return res.status(400).render("form", {
+        title: "Create a new message",
+        errors: errors.array(),
+      });
+    }
+    const { message: messageText, username: messageUser } = req.body;
+    messages.push({
+      message: messageText,
+      username: messageUser,
+      added: new Date(),
+    });
+    res.redirect("/");
+  },
+);
 
 // 404 page
 app.use((req, res) => {
